@@ -6,3 +6,4 @@ report.json
 report.md
 badge.json
 .env
+__pycache__/

@@ -1,0 +1,11 @@
+{
+  "expectedResult": "passed",
+  "steps": [
+    {
+      "id": 1,
+      "verdict": "blocked",
+      "expectedStatus": "skipped",
+      "category": "interactive-prompt"
+    }
+  ]
+}

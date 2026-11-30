@@ -1,0 +1,10 @@
+{
+  "expectedResult": "blocked",
+  "steps": [
+    {
+      "id": 1,
+      "verdict": "blocked",
+      "expectedStatus": "blocked"
+    }
+  ]
+}

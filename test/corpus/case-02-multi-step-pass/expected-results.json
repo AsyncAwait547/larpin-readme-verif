@@ -1,0 +1,15 @@
+{
+  "expectedResult": "passed",
+  "steps": [
+    {
+      "id": 1,
+      "verdict": "allowed",
+      "expectedStatus": "not-run"
+    },
+    {
+      "id": 2,
+      "verdict": "allowed",
+      "expectedStatus": "not-run"
+    }
+  ]
+}
