@@ -1,0 +1,42 @@
+{
+  "name": "readme-exam",
+  "version": "0.1.0",
+  "description": "Test your README by running its shell commands in a container",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "readme-exam": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/ test/",
+    "readme-exam": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "mdast-util-from-markdown": "^2.0.0",
+    "yaml": "^2.3.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "@types/node": "^20.11.0"
+  },
+  "files": [
+    "dist/",
+    "src/data/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ]
+}

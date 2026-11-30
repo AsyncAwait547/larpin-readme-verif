@@ -1,0 +1,74 @@
+[
+  {
+    "id": "rm-rf-root",
+    "description": "Recursive deletion at filesystem root or home",
+    "pattern": "\\brm\\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\\s+(/|~|\\$HOME|/home)",
+    "verdict": "blocked"
+  },
+  {
+    "id": "rm-rf-wildcard",
+    "description": "Recursive deletion with wildcard",
+    "pattern": "\\brm\\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\\s+\\*",
+    "verdict": "blocked"
+  },
+  {
+    "id": "mkfs",
+    "description": "Disk formatting command",
+    "pattern": "\\bmkfs\\b",
+    "verdict": "blocked"
+  },
+  {
+    "id": "dd-of-dev",
+    "description": "Direct disk write",
+    "pattern": "\\bdd\\b.*\\bof\\s*=\\s*/dev/",
+    "verdict": "blocked"
+  },
+  {
+    "id": "fdisk",
+    "description": "Partition manipulation",
+    "pattern": "\\bfdisk\\b",
+    "verdict": "blocked"
+  },
+  {
+    "id": "chmod-777-recursive",
+    "description": "Recursive permissive chmod",
+    "pattern": "\\bchmod\\s+(-[a-zA-Z]*R|--recursive)\\s+777\\b",
+    "verdict": "blocked"
+  },
+  {
+    "id": "sudo",
+    "description": "Privilege escalation with sudo",
+    "pattern": "\\bsudo\\b",
+    "verdict": "confirm"
+  },
+  {
+    "id": "su-root",
+    "description": "Switch to root user",
+    "pattern": "\\bsu\\s+(root|-\\s*$)",
+    "verdict": "blocked"
+  },
+  {
+    "id": "curl-pipe-sh",
+    "description": "Piping downloaded content into shell",
+    "pattern": "\\b(curl|wget)\\b.*\\|\\s*(bash|sh|zsh)",
+    "verdict": "blocked"
+  },
+  {
+    "id": "eval-curl",
+    "description": "Eval of downloaded content",
+    "pattern": "\\beval\\b.*\\$\\((curl|wget)",
+    "verdict": "blocked"
+  },
+  {
+    "id": "shutdown",
+    "description": "System shutdown or reboot",
+    "pattern": "\\b(shutdown|reboot|poweroff|halt|init\\s+[06])\\b",
+    "verdict": "blocked"
+  },
+  {
+    "id": "systemctl-critical",
+    "description": "Stopping critical system services",
+    "pattern": "\\bsystemctl\\s+(stop|disable)\\s+(docker|ssh|sshd|networking|systemd)",
+    "verdict": "blocked"
+  }
+]

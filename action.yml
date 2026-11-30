@@ -1,0 +1,44 @@
+name: 'README Exam'
+description: 'Test your README by running its shell commands in a container'
+author: 'LarpinTech'
+
+inputs:
+  path:
+    description: 'Directory containing the README (default: current directory)'
+    required: false
+    default: '.'
+  config:
+    description: 'Path to configuration file'
+    required: false
+  image:
+    description: 'Container image to use (default: ubuntu:24.04)'
+    required: false
+  timeout-step:
+    description: 'Per-step timeout in seconds (default: 120)'
+    required: false
+  timeout-total:
+    description: 'Total run timeout in seconds (default: 900)'
+    required: false
+  network:
+    description: 'Network access: on or off (default: on)'
+    required: false
+  fail-on:
+    description: 'When to fail: failed, blocked, or any (default: failed)'
+    required: false
+    default: 'failed'
+
+outputs:
+  result:
+    description: 'Overall result: passed, failed, blocked, or error'
+  failed-step:
+    description: 'ID of the first failed step (empty if none)'
+  report-path:
+    description: 'Path to the generated report.json'
+
+runs:
+  using: 'node20'
+  main: 'dist/action.js'
+
+branding:
+  icon: 'check-circle'
+  color: 'green'
